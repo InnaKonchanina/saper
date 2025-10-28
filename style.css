@@ -1,0 +1,144 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Начинаем сверху */
+    min-height: 100vh;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding-top: 50px;
+}
+
+.container {
+    text-align: center;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* --- Элементы управления --- */
+.controls {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+#startButton {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+#startButton:hover {
+    background-color: #45a049;
+}
+
+/* --- Сетка игры (Поле) --- */
+.grid {
+    display: grid;
+    /* Размеры сетки будут установлены JS в зависимости от ROWS и COLS */
+    width: fit-content;
+    margin: 0 auto;
+    border-top: 3px solid #777;
+    border-left: 3px solid #777;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Клетки --- */
+.cell {
+    width: 30px;
+    height: 30px;
+    background-color: #a0a0a0;
+    border-right: 3px solid #777; /* Эффект 3D */
+    border-bottom: 3px solid #777; /* Эффект 3D */
+    border-top: 1px solid #ccc;
+    border-left: 1px solid #ccc;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.1em;
+    cursor: pointer;
+    user-select: none; /* Запрещаем выделение текста */
+    transition: background-color 0.1s;
+}
+
+.cell:hover:not(.revealed) {
+    background-color: #b0b0b0;
+}
+
+/* --- Состояние: Открытая клетка --- */
+.cell.revealed {
+    background-color: #d3d3d3;
+    cursor: default;
+    border: 1px solid #ccc; /* Убираем эффект 3D */
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Состояние: Флаг --- */
+.cell.flag {
+    color: black;
+    background-color: #c0c0c0;
+}
+
+/* --- Состояние: Мина --- */
+.cell.mine {
+    background-color: red;
+    font-size: 1.5em;
+    color: white;
+}
+
+/* --- Цвета для чисел (N1, N2, N3...) --- */
+.cell.revealed.n1 { color: blue; }
+.cell.revealed.n2 { color: green; }
+.cell.revealed.n3 { color: red; }
+.cell.revealed.n4 { color: darkblue; }
+.cell.revealed.n5 { color: darkred; }
+.cell.revealed.n6 { color: teal; }
+.cell.revealed.n7 { color: black; }
+.cell.revealed.n8 { color: gray; }
+
+
+/* --- Сообщения об окончании игры --- */
+#message {
+    margin-top: 25px;
+    padding: 10px;
+    font-size: 1.6em;
+    font-weight: bold;
+    color: #008000;
+    border: 2px solid #008000;
+    border-radius: 5px;
+    animation: pulse 1.5s infinite;
+}
+
+/* Для сообщения о поражении */
+#message[style*="ПОРАЖЕНИЕ"] {
+    color: #cc0000;
+    border-color: #cc0000;
+}
+
+/* Анимация для привлечения внимания */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+/* Скрытие элемента */
+.hidden {
+    display: none;
+}
